@@ -5,7 +5,7 @@ plugins {
 }
 
 group = 'com.electromove.charging.platform'
-version = '0.0.1-SNAPSHOT'
+version = '1.0.0'
 description = 'eb7737u202114790'
 
 java {
@@ -38,3 +38,4 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
