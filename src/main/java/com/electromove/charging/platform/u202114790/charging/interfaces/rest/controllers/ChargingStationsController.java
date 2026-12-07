@@ -4,6 +4,8 @@ import com.electromove.charging.platform.u202114790.charging.application.queryse
 import com.electromove.charging.platform.u202114790.charging.interfaces.rest.resources.ChargingStationResource;
 import com.electromove.charging.platform.u202114790.charging.interfaces.rest.transform.ChargingResourceMapper;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,6 +34,7 @@ public class ChargingStationsController {
 
     @GetMapping
     @Operation(summary = "List charging stations", description = "Returns current energy and calculated station status")
+    @ApiResponses(@ApiResponse(responseCode = "200", description = "Station list returned"))
     public ResponseEntity<List<ChargingStationResource>> findAll() {
         List<ChargingStationResource> resources = getChargingStationsService.handle().stream()
                 .map(mapper::toResource)
